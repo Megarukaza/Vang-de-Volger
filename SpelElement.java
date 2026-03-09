@@ -1,13 +1,19 @@
 public class SpelElement {
 
-    public Vakje huidigVakje;
+    private Vakje huidigVakje;
 
-    public void huidig_vakje(Vakje vakje) {
-        this.huidigVakje = vakje;
+    public Vakje getVakje () {
+        return this.huidigVakje;
+   }
+
+    public void setVakje (Vakje nieuwVakje) {
+        if (this.huidigVakje == nieuwVakje) {
+            return;
+        }
+        this.huidigVakje = nieuwVakje;
+
+        if (nieuwVakje != null) {
+            nieuwVakje.setBezetter(this);
+        }
     }
-
-    public void verplaats (Vakje richting) {
-    }
-
-
 }

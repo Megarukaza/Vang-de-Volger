@@ -1,40 +1,89 @@
-public class Vakje {
+import javax.swing.*;
+import java.awt.*;
+import java.util.HashMap;
+import java.util.Map;
+
+public class Vakje extends JLabel {
+
     private int x, y;
-    private Vakje noord, oost, zuid, west;
     private SpelElement bezetter;
-    private Boolean isGererveerd;
+    private boolean isGereserveerd = false;
+
+    public enum Richting {
+        NOORD, OOST, ZUID, WEST
+    }
+
+    private Map<Richting, Vakje> buren = new HashMap<>();
 
     public Vakje(int x, int y) {
         this.x = x;
         this.y = y;
+
+        this.setIcon(new ImageIcon("leegIcoon.png"));
+        this.setSize(32,32);
     }
 
-    public Vakje getNoord() { return noord;}
-    public Vakje getOost() { return oost;}
-    public Vakje getZuid() { return zuid;}
-    public Vakje getWest() { return west;}
+    public void setBuur(Richting richting,  Vakje buur) {
+        if (richting != null &&  buur != null) {
+            buren.put(richting, buur);
+        }
+    }
 
-    public void setOost (Vakje buurt) { this.oost = buurt;}
-    public void setWest (Vakje buurt) { this.west = buurt;}
-    public void setNoord (Vakje buurt) { this.noord = buurt;}
-    public void setZuid (Vakje buurt) { this.zuid = buurt;}
+    public Vakje getBuur (Richting richting) {
+        return buren.get(richting);
+    }
 
     public int getX () { return x; }
     public int getY () { return y; }
 
-    public boolean isToegangelijk (String richting) {
-        return false;
+    public void setX (int x) { this.x = x; }
+    public void setY (int y) { this.y = y; }
+
+
+    public void setBezetter (SpelElement nieuweBezetter) {
+        if (this.bezetter == nieuweBezetter) {
+            return;
+        }
+        this.bezetter = nieuweBezetter;
+
+        if (nieuweBezetter != null) {
+            nieuweBezetter.setVakje(this);
+        }
     }
 
-    public void setBezetter (SpelElement bezetter) {
-        this.bezetter = bezetter;
+    public SpelElement getBezetter () {
+        return bezetter;
     }
 
     public void reserveer() {
-            this.isGererveerd = true;
+            this.isGereserveerd = true;
     }
 
-    public boolean isGerserveerd() {
-        return isGererveerd;
+    public void removeReserveer() {
+        this.isGereserveerd = false;
+    }
+
+    public boolean getReserveer() {
+        return isGereserveerd;
+    }
+
+    public void updateWeergave () {
+//        this.setText(Spelboord.getSymbool(this));
+//        this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
+        SpelElement b = this.bezetter;
+
+        if (b == null) {
+            this.setIcon (Afbeeldingen.LEEG);
+        } else if (b instanceof Speler) {
+            this.setIcon (Afbeeldingen.SPELER);
+        } else if (b instanceof Volger) {
+            this.setIcon (Afbeeldingen.VOLGER);
+        } else if (b instanceof  Doos) {
+            this.setIcon (Afbeeldingen.DOOS);
+        } else if (b instanceof Steen) {
+            this.setIcon (Afbeeldingen.STEEN);
+        }
+
     }
 }

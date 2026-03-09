@@ -1,13 +1,11 @@
-public class Volger extends BeweegbaarElement {
 
-    float snelheid = Spel.
+public class Volger extends BeweegbaarElement {
 
     public void zoekpad (Vakje doel) {
 
     }
 
-    public void beweegRandom () {
-
-    }
-
 }
+
+
+
