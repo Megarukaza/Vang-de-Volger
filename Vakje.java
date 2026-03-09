@@ -18,9 +18,6 @@ public class Vakje extends JLabel {
     public Vakje(int x, int y) {
         this.x = x;
         this.y = y;
-
-        this.setIcon(new ImageIcon("leegIcoon.png"));
-        this.setSize(32,32);
     }
 
     public void setBuur(Richting richting,  Vakje buur) {
@@ -68,8 +65,8 @@ public class Vakje extends JLabel {
     }
 
     public void updateWeergave () {
-//        this.setText(Spelboord.getSymbool(this));
-//        this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
+        this.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
 
         SpelElement b = this.bezetter;
 
@@ -84,6 +81,7 @@ public class Vakje extends JLabel {
         } else if (b instanceof Steen) {
             this.setIcon (Afbeeldingen.STEEN);
         }
+        this.repaint();
 
     }
 }
